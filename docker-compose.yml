@@ -1,0 +1,11 @@
+services:
+  filmorate:
+    build: .
+    container_name: filmorate-app
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./db:/app/db  # Монтируем папку с файловой базой H2, чтобы данные не терялись при перезапуске
+    environment:
+      # Указываем путь к базе внутри контейнера
+      SPRING_DATASOURCE_URL: jdbc:h2:file:/app/db/filmorate
